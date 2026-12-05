@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character File — Neon Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="neon.css" />
+</head>
+<body>
+
+<!-- neon beam field (same as home) -->
+<div class="neon-field" aria-hidden="true">
+  <div class="beam v down" style="left:6%;  color:#22e6ff; --dur:6.5s; --delay:-1s;"></div>
+  <div class="beam v down" style="left:18%; color:#ff2fd0; --dur:9s;   --delay:-4s;"></div>
+  <div class="beam v down" style="left:33%; color:#a855f7; --dur:7.5s; --delay:-2.5s;"></div>
+  <div class="beam v down" style="left:52%; color:#22e6ff; --dur:11s;  --delay:-6s;"></div>
+  <div class="beam v down" style="left:71%; color:#8cff4d; --dur:8s;   --delay:-3s;"></div>
+  <div class="beam v down" style="left:88%; color:#ff2fd0; --dur:10s;  --delay:-7s;"></div>
+  <div class="beam v up" style="left:12%; color:#8cff4d; --dur:8.5s; --delay:-5s;"></div>
+  <div class="beam v up" style="left:26%; color:#22e6ff; --dur:6s;   --delay:-2s;"></div>
+  <div class="beam v up" style="left:44%; color:#ffb020; --dur:12s;  --delay:-8s;"></div>
+  <div class="beam v up" style="left:63%; color:#a855f7; --dur:7s;   --delay:-1.5s;"></div>
+  <div class="beam v up" style="left:80%; color:#22e6ff; --dur:9.5s; --delay:-6.5s;"></div>
+  <div class="beam v up" style="left:95%; color:#ff2fd0; --dur:11s;  --delay:-4.5s;"></div>
+  <div class="beam h right" style="top:14%; color:#ff2fd0; --dur:9s;  --delay:-3s;"></div>
+  <div class="beam h right" style="top:38%; color:#22e6ff; --dur:7s;  --delay:-5.5s;"></div>
+  <div class="beam h right" style="top:66%; color:#8cff4d; --dur:11s; --delay:-1s;"></div>
+  <div class="beam h right" style="top:87%; color:#a855f7; --dur:8s;  --delay:-6s;"></div>
+  <div class="beam h left" style="top:5%;  color:#ff2fd0; --dur:12s;  --delay:-9s;"></div>
+  <div class="beam h left" style="top:24%; color:#a855f7; --dur:10s;  --delay:-2s;"></div>
+  <div class="beam h left" style="top:52%; color:#ffb020; --dur:8.5s; --delay:-7s;"></div>
+  <div class="beam h left" style="top:75%; color:#22e6ff; --dur:6.5s; --delay:-4s;"></div>
+</div>
+
+<nav class="topnav">
+  <a class="brand" href="index.html">NEON<span>ARCHIVE</span></a>
+  <div class="navlinks">
+    <a href="index.html">Archive</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="stage">
+  <div id="char-root"></div>
+
+  <a class="back-link" href="index.html">← Back to Archive</a>
+</main>
+
+<footer class="foot">
+  <p>Fan-made reference site · All characters belong to <span>their respective creators</span>.</p>
+</footer>
+
+<script>
+const characters = {
+  goku: {
+    name: "Son Goku",
+    series: "Dragon Ball",
+    year: "1984",
+    color: "#22e6ff",
+    summary: "A low-class Saiyan raised on Earth, Goku's hunger for battle and his Zenkai boosts make him the series' measuring stick. He trades Senzu-bean recoveries for exponential growth.",
+    abilities: [
+      "Ki manipulation and flight",
+      "Zenkai boosts after near-death recovery",
+      "Instant Transmission",
+      "Ultra Instinct — autonomous dodging and attack"
+    ],
+    theory: "Goku's growth isn't stepped — it's exponential. Every near-death recovery multiplies his ceiling rather than simply adding to it, which is why he catches up to gods within single arcs.",
+    trivia: "Goku was originally conceived as a monkey-tailed boy parody of Sun Wukong. His Saiyan name, Kakarot, is a pun on 'carrot'."
+  },
+  naruto: {
+    name: "Naruto Uzumaki",
+    series: "Naruto",
+    year: "1999",
+    color: "#ffb020",
+    summary: "Jinchūriki of the Nine-Tails and eventually the Seventh Hokage. His chakra reserves are absurd because Kurama's chakra constantly leaks into his own network.",
+    abilities: [
+      "Shadow Clone Technique",
+      "Rasengan and its variants",
+      "Sage Mode and Six Paths Sage Mode",
+      "Kurama's chakra and Tailed Beast Mode"
+    ],
+    theory: "'Talk no Jutsu' is literally ninjutsu — his empathy mirrors the Sage of Six Paths' ninshū, connecting people through chakra instead of force.",
+    trivia: "Naruto's name means 'fishcake' and is a topping on ramen. His birthday is October 10."
+  },
+  levi: {
+    name: "Levi Ackerman",
+    series: "Attack on Titan",
+    year: "2009",
+    color: "#8cff4d",
+    summary: "Humanity's strongest soldier and captain of the Survey Corps. A master of vertical maneuvering gear whose combat instincts border on precognition.",
+    abilities: [
+      "ODM gear mastery",
+      "Ackerman awakening — inherited combat experience",
+      "Superhuman reaction speed",
+      "Blade proficiency and tactical leadership"
+    ],
+    theory: "The Ackerman 'awakening' is triggered by a host's need to protect — Levi may have awakened long before Erwin's death, which is why he never feared the Titans.",
+    trivia: "Levi's name is often linked to the biblical Leviathan. His clean-freak habits are a defining quirk."
+  },
+  gojo: {
+    name: "Satoru Gojo",
+    series: "Jujutsu Kaisen",
+    year: "2018",
+    color: "#a855f7",
+    summary: "The strongest jujutsu sorcerer alive. Limitless plus the Six Eyes means near-infinite information processing, so his cursed-energy expenditure is effectively zero.",
+    abilities: [
+      "Limitless — Infinity, Blue, Red, Hollow Purple",
+      "Six Eyes — perfect cursed-energy efficiency",
+      "Domain Expansion: Unlimited Void",
+      "Reverse Cursed Technique"
+    ],
+    theory: "'Infinity' isn't a barrier — it's Zeno's paradox made real, endlessly dividing the space between Gojo and any incoming attack.",
+    trivia: "Gojo's birthday is December 7. His blindfold prevents the Six Eyes from overloading his brain."
+  },
+  luffy: {
+    name: "Monkey D. Luffy",
+    series: "One Piece",
+    year: "1997",
+    color: "#ff2fd0",
+    summary: "Captain of the Straw Hat Pirates. He ate the Gomu Gomu no Mi — later revealed to be the Hito Hito no Mi, Model: Nika, a Mythical Zoan.",
+    abilities: [
+      "Rubber body and Gear transformations",
+      "Haki — Observation, Armament, Conqueror's",
+      "Gear Fifth — Nika awakening",
+      "Immense willpower and leadership"
+    ],
+    theory: "The Nika fruit chooses its user. Joy Boy's will and Luffy's dream share the exact same shape — freedom through laughter.",
+    trivia: "Luffy's signature straw hat was entrusted to him by Shanks. His favorite food is meat."
+  },
+  killua: {
+    name: "Killua Zoldyck",
+    series: "Hunter × Hunter",
+    year: "1998",
+    color: "#22e6ff",
+    summary: "Heir to a family of legendary assassins. A Transmuter who converts his aura into electricity, letting him react faster than conscious thought.",
+    abilities: [
+      "Transmutation — electricity aura",
+      "Godspeed — Whirlwind and Speed of Lightning",
+      "Assassin training and poison resistance",
+      "Yo-yos as weapons"
+    ],
+    theory: "Illumi's needle wasn't purely psychological — it was a physical object lodged in Killua's brain, meaning his fear of strong opponents was manufactured, not innate.",
+    trivia: "Killua's birthday is July 7. He is the third child of the Zoldyck family."
+  },
+  light: {
+    name: "Light Yagami",
+    series: "Death Note",
+    year: "2003",
+    color: "#ff4d4d",
+    summary: "A top student who found a Shinigami's notebook and set out to become the god of a new world under the alias Kira.",
+    abilities: [
+      "Death Note — name and face required",
+      "Genius-level deduction and planning",
+      "Manipulation and acting",
+      "Access to Shinigami realm knowledge"
+    ],
+    theory: "The Note's rules form a closed system — Light never tested whether a name written with no intent, or a misspelled name with clear intent, still kills. The Shinigami were probably watching to find out.",
+    trivia: "Light's surname, Yagami, is written with characters meaning 'night' and 'god'."
+  },
+  edward: {
+    name: "Edward Elric",
+    series: "Fullmetal Alchemist",
+    year: "2001",
+    color: "#ffd166",
+    summary: "The Fullmetal Alchemist. He lost a leg and his brother's body attempting human transmutation, then traded an arm to bind Alphonse's soul to armor.",
+    abilities: [
+      "Alchemy without a transmutation circle",
+      "Automail combat proficiency",
+      "Equivalent exchange mastery",
+      "Strategic and scientific mind"
+    ],
+    theory: "Equivalent exchange breaks at the Gate of Truth — Truth takes what it decides you deserve, not what your equation says you owe.",
+    trivia: "Edward's height is a running gag in the series. His voice actor in Japanese is Romi Park."
+  },
+  usagi: {
+    name: "Usagi Tsukino",
+    series: "Sailor Moon",
+    year: "1991",
+    color: "#ff8ae0",
+    summary: "The reincarnated Moon Princess and wielder of the Silver Crystal. Her power scales with emotion, hope and the people she refuses to give up on.",
+    abilities: [
+      "Sailor Senshi transformation",
+      "Silver Crystal — immense energy output",
+      "Moon Tiara Action and healing",
+      "Emotional resonance and leadership"
+    ],
+    theory: "The Silver Crystal is a wish-granting singularity — unlimited output bounded only by the user's will, which is why Usagi's kindness is the actual weapon.",
+    trivia: "Usagi's name means 'rabbit'. Her iconic hairstyle is called odango."
+  }
+};
+
+const params = new URLSearchParams(location.search);
+const id = params.get("id") || "goku";
+const c = characters[id] || characters.goku;
+
+document.documentElement.style.setProperty("--accent", c.color);
+document.title = c.name + " — Neon Archive";
+
+document.getElementById("char-root").innerHTML = `
+  <section class="detail-hero">
+    <p class="eyebrow">// Character File</p>
+    <h1>${c.name}</h1>
+    <p class="series">${c.series} · ${c.year}</p>
+  </section>
+
+  <div class="detail-grid">
+    <div>
+      <div class="panel">
+        <h2>Overview</h2>
+        <p>${c.summary}</p>
+      </div>
+      <div class="theory-block">
+        <b>Fan Theory</b>
+        ${c.theory}
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Abilities</h2>
+        <ul>${c.abilities.map(a => `<li>${a}</li>`).join("")}</ul>
+      </div>
+      <div class="panel" style="margin-top:24px">
+        <h2>Trivia</h2>
+        <p>${c.trivia}</p>
+      </div>
+    </div>
+  </div>
+`;
+</script>
+
+</body>
+</html>
