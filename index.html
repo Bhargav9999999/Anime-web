@@ -3,370 +3,50 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NEON ARCHIVE — Anime Character Index</title>
+<title>Neon Archive — Anime Character Index</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --cyan:#22e6ff;
-    --magenta:#ff2fd0;
-    --violet:#a855f7;
-    --lime:#8cff4d;
-    --amber:#ffb020;
-    --bg:#04040a;
-  }
-
-  *{ margin:0; padding:0; box-sizing:border-box; }
-
-  html{ scroll-behavior:smooth; }
-
-  body{
-    background:var(--bg);
-    color:#dff4ff;
-    font-family:'Rajdhani', system-ui, -apple-system, sans-serif;
-    min-height:100vh;
-    overflow-x:hidden;
-    position:relative;
-  }
-
-  ::selection{ background:var(--magenta); color:#04040a; }
-
-  /* ---------- ambient glow blobs ---------- */
-  body::before{
-    content:'';
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-    background:
-      radial-gradient(60vw 60vw at 12% 8%,  rgba(34,230,255,.16), transparent 62%),
-      radial-gradient(50vw 50vw at 88% 22%, rgba(255,47,208,.14), transparent 62%),
-      radial-gradient(65vw 65vw at 50% 105%, rgba(168,85,247,.16), transparent 62%);
-  }
-
-  /* ---------- drifting neon grid ---------- */
-  body::after{
-    content:'';
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-    background-image:
-      linear-gradient(rgba(34,230,255,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34,230,255,.07) 1px, transparent 1px);
-    background-size:64px 64px, 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 8%, transparent 72%);
-    mask-image: radial-gradient(ellipse at 50% 38%, #000 8%, transparent 72%);
-    animation:gridDrift 20s linear infinite;
-  }
-  @keyframes gridDrift{
-    from{ background-position:0 0, 0 0; }
-    to  { background-position:64px 64px, 64px 64px; }
-  }
-
-  /* ---------- neon beam field ---------- */
-  .neon-field{
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    z-index:1;
-    pointer-events:none;
-  }
-
-  .beam{
-    position:absolute;
-    border-radius:99px;
-    will-change:transform, opacity;
-    filter:drop-shadow(0 0 6px currentColor);
-  }
-
-  /* vertical beams */
-  .beam.v{
-    width:2px;
-    height:28vh;
-    top:0;
-    background:linear-gradient(to bottom,
-      transparent 0%,
-      currentColor 38%,
-      #ffffff 50%,
-      currentColor 62%,
-      transparent 100%);
-  }
-  .beam.v.down{
-    animation:dropDown var(--dur,8s) linear infinite;
-    animation-delay:var(--delay,0s);
-  }
-  .beam.v.up{
-    animation:riseUp var(--dur,8s) linear infinite;
-    animation-delay:var(--delay,0s);
-  }
-
-  @keyframes dropDown{
-    0%  { transform:translate3d(0,-35vh,0); opacity:0; }
-    8%  { opacity:1; }
-    92% { opacity:1; }
-    100%{ transform:translate3d(0,110vh,0); opacity:0; }
-  }
-  @keyframes riseUp{
-    0%  { transform:translate3d(0,110vh,0); opacity:0; }
-    8%  { opacity:1; }
-    92% { opacity:1; }
-    100%{ transform:translate3d(0,-35vh,0); opacity:0; }
-  }
-
-  /* horizontal beams */
-  .beam.h{
-    height:2px;
-    width:28vw;
-    left:0;
-    top:0;
-    background:linear-gradient(to right,
-      transparent 0%,
-      currentColor 38%,
-      #ffffff 50%,
-      currentColor 62%,
-      transparent 100%);
-  }
-  .beam.h.right{
-    animation:slideRight var(--dur,8s) linear infinite;
-    animation-delay:var(--delay,0s);
-  }
-  .beam.h.left{
-    animation:slideLeft var(--dur,8s) linear infinite;
-    animation-delay:var(--delay,0s);
-  }
-
-  @keyframes slideRight{
-    0%  { transform:translate3d(-32vw,0,0); opacity:0; }
-    8%  { opacity:1; }
-    92% { opacity:1; }
-    100%{ transform:translate3d(108vw,0,0); opacity:0; }
-  }
-  @keyframes slideLeft{
-    0%  { transform:translate3d(108vw,0,0); opacity:0; }
-    8%  { opacity:1; }
-    92% { opacity:1; }
-    100%{ transform:translate3d(-32vw,0,0); opacity:0; }
-  }
-
-  /* ---------- layout ---------- */
-  .stage{
-    position:relative;
-    z-index:2;
-    max-width:1200px;
-    margin:0 auto;
-    padding:9vh 24px 10vh;
-  }
-
-  .hero{ text-align:center; }
-
-  .eyebrow{
-    font-family:'Orbitron', sans-serif;
-    font-size:.72rem;
-    letter-spacing:.42em;
-    text-transform:uppercase;
-    color:var(--cyan);
-    opacity:.8;
-    margin-bottom:18px;
-    text-shadow:0 0 14px var(--cyan);
-  }
-
-  .hero h1{
-    font-family:'Orbitron', sans-serif;
-    font-weight:900;
-    font-size:clamp(2rem, 7.2vw, 4.6rem);
-    line-height:1.06;
-    letter-spacing:.06em;
-    color:#fff;
-    text-shadow:
-      0 0 8px #fff,
-      0 0 26px var(--cyan),
-      0 0 64px var(--cyan);
-    animation:titlePulse 4.5s ease-in-out infinite;
-  }
-
-  .hero h1 span{
-    display:block;
-    color:#fff;
-    text-shadow:
-      0 0 8px #fff,
-      0 0 26px var(--magenta),
-      0 0 64px var(--magenta);
-  }
-
-  @keyframes titlePulse{
-    0%,100%{
-      text-shadow:0 0 8px #fff, 0 0 26px var(--cyan), 0 0 64px var(--cyan);
-    }
-    50%{
-      text-shadow:0 0 12px #fff, 0 0 38px var(--cyan), 0 0 96px var(--cyan),
-                 0 0 140px rgba(34,230,255,.45);
-    }
-  }
-
-  .lede{
-    max-width:640px;
-    margin:26px auto 0;
-    font-size:1.06rem;
-    line-height:1.65;
-    color:#9fc4d6;
-  }
-
-  /* ---------- cards ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));
-    gap:22px;
-    margin-top:64px;
-  }
-
-  .card{
-    position:relative;
-    padding:26px 22px 24px;
-    border-radius:14px;
-    overflow:hidden;
-    background:linear-gradient(160deg, rgba(10,17,29,.9), rgba(5,7,14,.94));
-    border:1px solid rgba(34,230,255,.2);
-    backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  }
-
-  .card::before{
-    content:'';
-    position:absolute;
-    top:0; left:0; right:0;
-    height:2px;
-    background:linear-gradient(90deg, transparent, var(--accent, var(--cyan)), transparent);
-    box-shadow:0 0 14px var(--accent, var(--cyan));
-    opacity:.9;
-  }
-
-  .card::after{
-    content:'';
-    position:absolute;
-    right:-50px; bottom:-50px;
-    width:180px; height:180px;
-    border-radius:50%;
-    background:radial-gradient(circle, var(--accent, var(--cyan)), transparent 70%);
-    opacity:.1;
-    pointer-events:none;
-    transition:opacity .35s ease;
-  }
-
-  .card:hover{
-    transform:translateY(-8px);
-    border-color:var(--accent, var(--cyan));
-    box-shadow:
-      0 0 0 1px var(--accent, var(--cyan)),
-      0 14px 44px -14px var(--accent, var(--cyan)),
-      0 0 70px -26px var(--accent, var(--cyan));
-  }
-  .card:hover::after{ opacity:.28; }
-
-  .card h2{
-    font-family:'Orbitron', sans-serif;
-    font-size:1.12rem;
-    font-weight:700;
-    letter-spacing:.05em;
-    color:#fff;
-    text-shadow:0 0 14px var(--accent, var(--cyan));
-  }
-
-  .series{
-    margin-top:7px;
-    font-size:.76rem;
-    font-weight:600;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color:var(--accent, var(--cyan));
-    opacity:.85;
-  }
-
-  .info{
-    margin-top:14px;
-    font-size:1.02rem;
-    line-height:1.55;
-    color:#b9d8e6;
-  }
-
-  .theory{
-    margin-top:16px;
-    padding:12px 14px;
-    font-size:.95rem;
-    line-height:1.5;
-    color:#cfe7f2;
-    background:rgba(255,255,255,.035);
-    border-left:2px solid var(--accent, var(--cyan));
-    border-radius:0 10px 10px 0;
-  }
-
-  .theory b{
-    display:block;
-    margin-bottom:5px;
-    font-family:'Orbitron', sans-serif;
-    font-size:.66rem;
-    letter-spacing:.22em;
-    text-transform:uppercase;
-    color:var(--accent, var(--cyan));
-    opacity:.9;
-  }
-
-  /* ---------- footer ---------- */
-  .foot{
-    margin-top:72px;
-    text-align:center;
-    font-size:.85rem;
-    letter-spacing:.12em;
-    color:#6d8c9e;
-  }
-  .foot span{ color:var(--magenta); text-shadow:0 0 12px var(--magenta); }
-
-  /* ---------- accessibility ---------- */
-  @media (prefers-reduced-motion: reduce){
-    .beam, body::after, .hero h1{ animation:none !important; }
-    .beam{ display:none; }
-    .card{ transition:none; }
-  }
-</style>
+<link rel="stylesheet" href="neon.css" />
 </head>
 <body>
 
-<!-- ================= NEON BEAM FIELD ================= -->
+<!-- neon beam field -->
 <div class="neon-field" aria-hidden="true">
-
-  <!-- Top → Bottom -->
+  <!-- top -> bottom -->
   <div class="beam v down" style="left:6%;  color:#22e6ff; --dur:6.5s; --delay:-1s;"></div>
   <div class="beam v down" style="left:18%; color:#ff2fd0; --dur:9s;   --delay:-4s;"></div>
   <div class="beam v down" style="left:33%; color:#a855f7; --dur:7.5s; --delay:-2.5s;"></div>
   <div class="beam v down" style="left:52%; color:#22e6ff; --dur:11s;  --delay:-6s;"></div>
   <div class="beam v down" style="left:71%; color:#8cff4d; --dur:8s;   --delay:-3s;"></div>
   <div class="beam v down" style="left:88%; color:#ff2fd0; --dur:10s;  --delay:-7s;"></div>
-
-  <!-- Bottom → Top -->
+  <!-- bottom -> top -->
   <div class="beam v up" style="left:12%; color:#8cff4d; --dur:8.5s; --delay:-5s;"></div>
   <div class="beam v up" style="left:26%; color:#22e6ff; --dur:6s;   --delay:-2s;"></div>
   <div class="beam v up" style="left:44%; color:#ffb020; --dur:12s;  --delay:-8s;"></div>
   <div class="beam v up" style="left:63%; color:#a855f7; --dur:7s;   --delay:-1.5s;"></div>
   <div class="beam v up" style="left:80%; color:#22e6ff; --dur:9.5s; --delay:-6.5s;"></div>
   <div class="beam v up" style="left:95%; color:#ff2fd0; --dur:11s;  --delay:-4.5s;"></div>
-
-  <!-- Left → Right -->
+  <!-- left -> right -->
   <div class="beam h right" style="top:14%; color:#ff2fd0; --dur:9s;  --delay:-3s;"></div>
   <div class="beam h right" style="top:38%; color:#22e6ff; --dur:7s;  --delay:-5.5s;"></div>
   <div class="beam h right" style="top:66%; color:#8cff4d; --dur:11s; --delay:-1s;"></div>
   <div class="beam h right" style="top:87%; color:#a855f7; --dur:8s;  --delay:-6s;"></div>
-
-  <!-- Right → Left -->
+  <!-- right -> left -->
   <div class="beam h left" style="top:5%;  color:#ff2fd0; --dur:12s;  --delay:-9s;"></div>
   <div class="beam h left" style="top:24%; color:#a855f7; --dur:10s;  --delay:-2s;"></div>
   <div class="beam h left" style="top:52%; color:#ffb020; --dur:8.5s; --delay:-7s;"></div>
   <div class="beam h left" style="top:75%; color:#22e6ff; --dur:6.5s; --delay:-4s;"></div>
-
 </div>
 
-<!-- ================= CONTENT ================= -->
+<nav class="topnav">
+  <a class="brand" href="index.html">NEON<span>ARCHIVE</span></a>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
 <main class="stage">
 
   <header class="hero">
@@ -374,145 +54,117 @@
     <h1>ANIME <span>CHARACTERS</span></h1>
     <p class="lede">
       A glowing index of nine icons — power systems, lore, and the fan theories
-      that keep the forums awake at night.
+      that keep the forums awake at night. Click any card for the full file.
     </p>
   </header>
 
   <section class="grid">
 
-    <article class="card" style="--accent:#22e6ff">
+    <a class="card" href="character.html?id=goku" style="--accent:#22e6ff">
       <h2>Son Goku</h2>
       <p class="series">Dragon Ball · 1984</p>
-      <p class="info">
-        A low-class Saiyan raised on Earth. Zenkai boosts, Senzu-bean recoveries
-        and Ultra Instinct make him the series' measuring stick for how far a
-        mortal can push.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        Goku's growth isn't stepped, it's exponential — every near-death recovery
-        multiplies his ceiling rather than simply adding to it.
-      </p>
-    </article>
+      <p class="info">A low-class Saiyan raised on Earth. Zenkai boosts and Ultra Instinct make him the series' measuring stick.</p>
+      <p class="theory"><b>Fan theory</b>Goku's growth isn't stepped — it's exponential. Every near-death recovery multiplies his ceiling.</p>
+    </a>
 
-    <article class="card" style="--accent:#ffb020">
+    <a class="card" href="character.html?id=naruto" style="--accent:#ffb020">
       <h2>Naruto Uzumaki</h2>
       <p class="series">Naruto · 1999</p>
-      <p class="info">
-        Jinchūriki of the Nine-Tails and eventually the Seventh Hokage. His chakra
-        reserves are absurd because Kurama's chakra constantly leaks into his own
-        network.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        "Talk no Jutsu" is literally ninjutsu — his empathy mirrors the Sage of
-        Six Paths' ninshū, connecting people through chakra instead of force.
-      </p>
-    </article>
+      <p class="info">Jinchūriki of the Nine-Tails and eventually the Seventh Hokage. Kurama's chakra constantly leaks into his network.</p>
+      <p class="theory"><b>Fan theory</b>"Talk no Jutsu" is literally ninjutsu — his empathy mirrors the Sage of Six Paths' ninshū.</p>
+    </a>
 
-    <article class="card" style="--accent:#8cff4d">
+    <a class="card" href="character.html?id=levi" style="--accent:#8cff4d">
       <h2>Levi Ackerman</h2>
       <p class="series">Attack on Titan · 2009</p>
-      <p class="info">
-        Humanity's strongest soldier and captain of the Survey Corps. A master of
-        vertical maneuvering gear whose combat instincts border on precognition.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        The Ackerman "awakening" is triggered by a host's need to protect — Levi
-        may have awakened long before Erwin's death, which is why he never feared
-        the Titans.
-      </p>
-    </article>
+      <p class="info">Humanity's strongest soldier. A master of vertical maneuvering gear whose combat instincts border on precognition.</p>
+      <p class="theory"><b>Fan theory</b>The Ackerman "awakening" is triggered by a host's need to protect — Levi may have awakened long before Erwin's death.</p>
+    </a>
 
-    <article class="card" style="--accent:#a855f7">
+    <a class="card" href="character.html?id=gojo" style="--accent:#a855f7">
       <h2>Satoru Gojo</h2>
       <p class="series">Jujutsu Kaisen · 2018</p>
-      <p class="info">
-        The strongest jujutsu sorcerer alive. Limitless plus the Six Eyes means
-        near-infinite information processing, so his cursed-energy expenditure is
-        effectively zero.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        "Infinity" isn't a barrier — it's Zeno's paradox made real, endlessly
-        dividing the space between Gojo and any incoming attack.
-      </p>
-    </article>
+      <p class="info">The strongest jujutsu sorcerer alive. Limitless plus the Six Eyes makes his cursed-energy expenditure effectively zero.</p>
+      <p class="theory"><b>Fan theory</b>"Infinity" isn't a barrier — it's Zeno's paradox made real, endlessly dividing space.</p>
+    </a>
 
-    <article class="card" style="--accent:#ff2fd0">
+    <a class="card" href="character.html?id=luffy" style="--accent:#ff2fd0">
       <h2>Monkey D. Luffy</h2>
       <p class="series">One Piece · 1997</p>
-      <p class="info">
-        Captain of the Straw Hat Pirates. He ate the Gomu Gomu no Mi — later
-        revealed to be the Hito Hito no Mi, Model: Nika, a Mythical Zoan.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        The Nika fruit chooses its user. Joy Boy's will and Luffy's dream share
-        the exact same shape — freedom through laughter.
-      </p>
-    </article>
+      <p class="info">Captain of the Straw Hat Pirates. He ate the Gomu Gomu no Mi — later revealed to be the Hito Hito no Mi, Model: Nika.</p>
+      <p class="theory"><b>Fan theory</b>The Nika fruit chooses its user. Joy Boy's will and Luffy's dream share the exact same shape.</p>
+    </a>
 
-    <article class="card" style="--accent:#22e6ff">
+    <a class="card" href="character.html?id=killua" style="--accent:#22e6ff">
       <h2>Killua Zoldyck</h2>
       <p class="series">Hunter × Hunter · 1998</p>
-      <p class="info">
-        Heir to a family of legendary assassins. A Transmuter who converts his
-        aura into electricity, letting him react faster than conscious thought.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        Illumi's needle wasn't purely psychological — it was a physical object
-        lodged in Killua's brain, meaning his fear of strong opponents was
-        manufactured, not innate.
-      </p>
-    </article>
+      <p class="info">Heir to a family of legendary assassins. A Transmuter who converts aura into electricity, reacting faster than thought.</p>
+      <p class="theory"><b>Fan theory</b>Illumi's needle was a physical object lodged in Killua's brain — his fear of strong opponents was manufactured.</p>
+    </a>
 
-    <article class="card" style="--accent:#ff4d4d">
+    <a class="card" href="character.html?id=light" style="--accent:#ff4d4d">
       <h2>Light Yagami</h2>
       <p class="series">Death Note · 2003</p>
-      <p class="info">
-        A top student who found a Shinigami's notebook and set out to become the
-        god of a new world under the alias Kira.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        The Note's rules form a closed system — Light never tested whether a name
-        written with no intent, or a misspelled name with clear intent, still
-        kills. The Shinigami were probably watching to find out.
-      </p>
-    </article>
+      <p class="info">A top student who found a Shinigami's notebook and set out to become the god of a new world as Kira.</p>
+      <p class="theory"><b>Fan theory</b>The Note's rules form a closed system — the Shinigami were watching to see how far he would test them.</p>
+    </a>
 
-    <article class="card" style="--accent:#ffd166">
+    <a class="card" href="character.html?id=edward" style="--accent:#ffd166">
       <h2>Edward Elric</h2>
       <p class="series">Fullmetal Alchemist · 2001</p>
-      <p class="info">
-        The Fullmetal Alchemist. He lost a leg and his brother's body attempting
-        human transmutation, then traded an arm to bind Alphonse's soul to armor.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        Equivalent exchange breaks at the Gate of Truth — Truth takes what it
-        decides you deserve, not what your equation says you owe.
-      </p>
-    </article>
+      <p class="info">The Fullmetal Alchemist. He lost a leg and his brother's body attempting human transmutation, then traded an arm to bind Al's soul.</p>
+      <p class="theory"><b>Fan theory</b>Equivalent exchange breaks at the Gate of Truth — Truth takes what it decides you deserve.</p>
+    </a>
 
-    <article class="card" style="--accent:#ff8ae0">
+    <a class="card" href="character.html?id=usagi" style="--accent:#ff8ae0">
       <h2>Usagi Tsukino</h2>
       <p class="series">Sailor Moon · 1991</p>
-      <p class="info">
-        The reincarnated Moon Princess and wielder of the Silver Crystal. Her
-        power scales with emotion, hope and the people she refuses to give up on.
-      </p>
-      <p class="theory">
-        <b>Fan theory</b>
-        The Silver Crystal is a wish-granting singularity — unlimited output
-        bounded only by the user's will, which is why Usagi's kindness is the
-        actual weapon.
-      </p>
-    </article>
+      <p class="info">The reincarnated Moon Princess and wielder of the Silver Crystal. Her power scales with emotion, hope and the people she refuses to give up on.</p>
+      <p class="theory"><b>Fan theory</b>The Silver Crystal is a wish-granting singularity — unlimited output bounded only by the user's will.</p>
+    </a>
 
+  </section>
+
+  <!-- ================= CONTACT / BUSINESS ================= -->
+  <section class="contact" id="contact">
+    <div class="contact-head">
+      <p class="eyebrow" style="color:var(--magenta); text-shadow:0 0 14px var(--magenta);">// Work With Me</p>
+      <h2>BUILDING A WEB STARTUP</h2>
+      <p class="sub">
+        I'm launching a web development studio and taking on freelance / contract work.
+        Companies and founders can reach me directly for website builds, neon-style landing pages,
+        and interactive front-end projects.
+      </p>
+    </div>
+
+    <div class="contact-inner">
+      <div class="email-card">
+        <p><strong>Direct email</strong></p>
+        <a class="mail" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+        <p class="form-note" style="margin-top:18px;">
+          Replace this placeholder with your real address in both the link above
+          and the form action below. The form uses a <code>mailto:</code> action,
+          so it opens the visitor's email app with the message pre-filled.
+        </p>
+      </div>
+
+      <form class="contact-form"
+            action="mailto:hello@yourdomain.com"
+            method="post"
+            enctype="text/plain">
+        <label for="name">Your Name</label>
+        <input id="name" name="Name" type="text" placeholder="Jane Doe" required />
+
+        <label for="email">Your Email</label>
+        <input id="email" name="Email" type="email" placeholder="you@company.com" required />
+
+        <label for="message">Project / Inquiry</label>
+        <textarea id="message" name="Message" placeholder="Tell me about the website you need..." required></textarea>
+
+        <button type="submit">Send Inquiry</button>
+        <p class="form-note">This opens your default email app. You can also email directly using the address on the left.</p>
+      </form>
+    </div>
   </section>
 
   <footer class="foot">
