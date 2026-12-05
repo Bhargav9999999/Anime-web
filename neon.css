@@ -459,14 +459,14 @@ a.card{
 }
 @media(max-width:760px){ .contact-inner{ grid-template-columns:1fr; } }
 
-.email-card{
+.email-card{guardiansupport.org@gmail.com}
   background:rgba(255,255,255,.03);
   border:1px solid rgba(255,47,208,.25);
   border-radius:12px;
   padding:24px;
 }
 .email-card p{ color:#cfe7f2; line-height:1.6; }
-.email-card a.mail{
+.email-card a.mail{guardiansupport.org@gmail.com}
   display:inline-block;
   margin-top:14px;
   font-family:'Orbitron', sans-serif;
